@@ -48,7 +48,7 @@ export default function MonthView({ month, onChange, shifts, serviceCodes, confl
                   key={di}
                   onClick={() => onDayClick(d)}
                   className={cn(
-                    "min-h-[80px] rounded-lg border p-1.5 cursor-pointer transition-colors hover:border-primary/40",
+                    "min-h-[56px] sm:min-h-[80px] rounded-lg border p-1 sm:p-1.5 cursor-pointer transition-colors hover:border-primary/40",
                     today ? "border-primary bg-primary/5" : "border-border",
                     !inMonth ? "opacity-30 bg-muted/20" : "bg-card"
                   )}
@@ -63,10 +63,10 @@ export default function MonthView({ month, onChange, shifts, serviceCodes, confl
                           key={si}
                           type="button"
                           onClick={e => { e.stopPropagation(); onShiftClick(s); }}
-                          className={cn("w-full flex items-center gap-1 rounded text-[10px] px-1 py-0.5 leading-tight truncate hover:opacity-80", color.light, color.text)}
+                          className={cn("w-full flex items-center justify-center sm:justify-start gap-1 rounded text-[10px] px-1 py-0.5 leading-tight truncate hover:opacity-80", color.light, color.text)}
                         >
                           <span className={cn("w-1.5 h-1.5 rounded-full flex-shrink-0", color.bg)} />
-                          <span className="truncate">{s.client_name?.split(" ")[0]}</span>
+                          <span className="hidden sm:inline truncate">{s.client_name?.split(" ")[0]}</span>
                           {isConflict && <AlertTriangle className="w-2.5 h-2.5 text-red-500 flex-shrink-0 ml-auto" />}
                         </button>
                       );

@@ -107,10 +107,10 @@ export default function Staff() {
             return (
               <Card key={s.id} className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => openEdit(s)}>
                 <CardContent className="p-0">
-                  <div className="bg-muted/40 flex items-center justify-center h-32 rounded-t-xl">
+                  <div className="bg-muted/40 flex items-center justify-center h-24 sm:h-32 rounded-t-xl">
                     {s.photo_url
-                      ? <img src={s.photo_url} alt={`${s.first_name} ${s.last_name}`} className="w-20 h-20 rounded-full object-cover" />
-                      : <div className={`w-20 h-20 rounded-full flex items-center justify-center text-2xl font-bold ${color}`}>{initials}</div>
+                      ? <img src={s.photo_url} alt={`${s.first_name} ${s.last_name}`} className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover" />
+                      : <div className={`w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center text-xl sm:text-2xl font-bold ${color}`}>{initials}</div>
                     }
                   </div>
                   <div className="p-3">

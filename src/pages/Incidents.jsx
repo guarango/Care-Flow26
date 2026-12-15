@@ -160,7 +160,7 @@ export default function Incidents() {
             {/* ── Basic Info ── */}
             <div>
               <p className="text-xs font-semibold text-primary uppercase tracking-wide mb-3">Incident Details</p>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="col-span-2">
                   <Label>Client *</Label>
                   <Select value={form.client_id} onValueChange={handleClientSelect}>
@@ -272,28 +272,28 @@ export default function Incidents() {
             <div className="border-t pt-4">
               <p className="text-xs font-semibold text-primary uppercase tracking-wide mb-3">Reporting Timeline & Notifications</p>
               <div className="space-y-3">
-                <div className="grid grid-cols-2 gap-3 items-end">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
                   <div className="flex items-center gap-2">
                     <Checkbox checked={!!form.initial_report_submitted_24hr} onCheckedChange={(v) => setForm({...form, initial_report_submitted_24hr: v})} />
                     <Label className="text-sm">Initial report submitted within 24 hrs</Label>
                   </div>
                   <div><Label>Timestamp</Label><Input type="datetime-local" value={form.initial_report_timestamp || ""} onChange={e => setForm({...form, initial_report_timestamp: e.target.value})} /></div>
                 </div>
-                <div className="grid grid-cols-2 gap-3 items-end">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
                   <div className="flex items-center gap-2">
                     <Checkbox checked={!!form.full_report_completed_5days} onCheckedChange={(v) => setForm({...form, full_report_completed_5days: v})} />
                     <Label className="text-sm">Full report completed within 5 business days</Label>
                   </div>
                   <div><Label>Completion Date</Label><Input type="date" value={form.full_report_completed_date || ""} onChange={e => setForm({...form, full_report_completed_date: e.target.value})} /></div>
                 </div>
-                <div className="grid grid-cols-2 gap-3 items-end">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
                   <div className="flex items-center gap-2">
                     <Checkbox checked={!!form.support_coordinator_notified} onCheckedChange={(v) => setForm({...form, support_coordinator_notified: v})} />
                     <Label className="text-sm">Support Coordinator Notified</Label>
                   </div>
                   <div><Label>Notified At</Label><Input type="datetime-local" value={form.support_coordinator_notified_at || ""} onChange={e => setForm({...form, support_coordinator_notified_at: e.target.value})} /></div>
                 </div>
-                <div className="grid grid-cols-2 gap-3 items-end">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
                   <div className="flex items-center gap-2">
                     <Checkbox checked={!!form.guardian_notified} onCheckedChange={(v) => setForm({...form, guardian_notified: v})} />
                     <Label className="text-sm">Guardian Notified</Label>
@@ -304,7 +304,7 @@ export default function Incidents() {
             </div>
 
             {/* ── Follow-up & Status ── */}
-            <div className="border-t pt-4 grid grid-cols-2 gap-3">
+            <div className="border-t pt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
               {can("changeIncidentStatus") ? (
                 <div>
                   <Label>Status</Label>

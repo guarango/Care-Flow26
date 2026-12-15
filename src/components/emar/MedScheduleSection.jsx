@@ -139,7 +139,7 @@ export default function MedScheduleSection({ form, setForm }) {
       </div>
 
       {/* Prescriber + Dates */}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <Label className="text-xs">Prescriber</Label>
           <Input value={form.prescriber || ""} onChange={e => setForm(f => ({ ...f, prescriber: e.target.value }))} className="h-8 text-sm mt-1" />

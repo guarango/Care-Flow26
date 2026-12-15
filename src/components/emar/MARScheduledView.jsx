@@ -68,16 +68,16 @@ function ClientMARCard({ client, meds, time, date, logs, onOpen }) {
       type="button"
       onClick={onOpen}
       className={cn(
-        "w-full flex items-center gap-4 bg-white border rounded-xl p-4 hover:shadow-md transition-all text-left group",
+        "w-full flex items-center gap-3 sm:gap-4 bg-white border rounded-xl p-3 sm:p-4 hover:shadow-md transition-all text-left group",
         hasMissed ? "border-red-300 hover:border-red-400" : "border-gray-200 hover:border-primary/40"
       )}
     >
       {/* Photo */}
       <div className="flex-shrink-0 relative">
         {client.photo_url ? (
-          <img src={client.photo_url} alt={initials} className="w-14 h-14 rounded-full object-cover" />
+          <img src={client.photo_url} alt={initials} className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover" />
         ) : (
-          <div className={cn("w-14 h-14 rounded-full flex items-center justify-center text-lg font-bold", colorClass)}>
+          <div className={cn("w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-base sm:text-lg font-bold", colorClass)}>
             {initials}
           </div>
         )}
@@ -139,7 +139,7 @@ export default function MARScheduledView({ clients, medications, logs = [], date
   const displayDate = format(new Date(today + "T12:00:00"), "EEEE, MMMM d, yyyy");
 
   return (
-    <div className="bg-gray-50 min-h-full -m-6 p-6">
+    <div className="bg-gray-50 min-h-full -m-4 p-4 lg:-m-8 lg:p-8">
       {/* Toolbar */}
       <div className="flex flex-wrap items-center gap-3 mb-6 bg-white border border-gray-200 rounded-xl px-4 py-3 shadow-sm">
         <div className="flex items-center gap-2 flex-1 flex-wrap">

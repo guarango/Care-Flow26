@@ -161,10 +161,10 @@ export default function Clients() {
             return (
               <Card key={c.id} className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => openEdit(c)}>
                 <CardContent className="p-0">
-                  <div className="bg-muted/40 flex items-center justify-center h-32 rounded-t-xl">
+                  <div className="bg-muted/40 flex items-center justify-center h-24 sm:h-32 rounded-t-xl">
                     {c.photo_url
-                      ? <img src={c.photo_url} alt={`${c.first_name} ${c.last_name}`} className="w-20 h-20 rounded-full object-cover" />
-                      : <div className={`w-20 h-20 rounded-full flex items-center justify-center text-2xl font-bold ${color}`}>{initials}</div>
+                      ? <img src={c.photo_url} alt={`${c.first_name} ${c.last_name}`} className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover" />
+                      : <div className={`w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center text-xl sm:text-2xl font-bold ${color}`}>{initials}</div>
                     }
                   </div>
                   <div className="p-3">

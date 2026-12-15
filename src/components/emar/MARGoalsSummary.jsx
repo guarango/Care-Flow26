@@ -59,7 +59,7 @@ export default function MARGoalsSummary({ client, goals = [], goalLogs = [] }) {
   }
 
   return (
-    <div className="bg-gray-50 min-h-full -m-6 p-6">
+    <div className="bg-gray-50 min-h-full -m-4 p-4 lg:-m-8 lg:p-8">
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
         <div>

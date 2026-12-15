@@ -32,7 +32,7 @@ export default function WeekView({ weekStart, onWeekChange, shifts, serviceCodes
         </div>
       </div>
 
-      <div className="grid grid-cols-7 gap-1.5">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-7 sm:gap-1.5">
         {weekDays.map((day, i) => {
           const dayShifts = shifts.filter(s => s.date && isSameDay(parseISO(s.date), day));
           const isToday = isSameDay(day, new Date());
@@ -46,7 +46,7 @@ export default function WeekView({ weekStart, onWeekChange, shifts, serviceCodes
                 <p className="text-sm font-bold">{format(day, "d")}</p>
               </div>
 
-              <div className="space-y-1.5 min-h-[120px]">
+              <div className="space-y-1.5 min-h-0 sm:min-h-[120px]">
                 {dayShifts.map(shift => {
                   const color = getServiceColor(shift.service_type, serviceCodes);
                   const isConflict = conflictIds.has(shift.id);

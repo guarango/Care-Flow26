@@ -6,12 +6,12 @@ import { CalendarDays, Clock, FileText, Smartphone } from "lucide-react";
 
 function StatCard({ label, value, sub, subColor = "text-muted-foreground", icon: Icon, iconColor = "text-primary" }) {
   return (
-    <div className="bg-muted/50 rounded-xl p-4">
+    <div className="bg-muted/50 rounded-xl p-3 sm:p-4">
       <div className="flex items-start justify-between mb-2">
-        <span className="text-sm text-muted-foreground font-medium">{label}</span>
-        <Icon className={`w-4 h-4 ${iconColor}`} />
+        <span className="text-xs sm:text-sm text-muted-foreground font-medium">{label}</span>
+        <Icon className={`w-4 h-4 ${iconColor} hidden sm:block`} />
       </div>
-      <div className="text-3xl font-bold text-foreground">{value}</div>
+      <div className="text-2xl sm:text-3xl font-bold text-foreground">{value}</div>
       <div className={`text-xs mt-1 ${subColor}`}>{sub}</div>
     </div>
   );
@@ -88,13 +88,13 @@ export default function DSPDashboard({ user }) {
 
       {/* Clock in card — primary action */}
       <Card className="border-2 border-green-200 bg-green-50/50">
-        <CardContent className="p-5 flex items-center justify-between gap-4">
+        <CardContent className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <p className="text-xs text-muted-foreground uppercase tracking-wider font-medium mb-1">Next visit</p>
             <p className="text-lg font-bold text-foreground">Michael Anderson</p>
             <p className="text-sm text-muted-foreground">Personal care · Starts 8:00 AM · 123 Oak Street</p>
           </div>
-          <Button className="bg-green-600 hover:bg-green-700 text-white font-semibold px-5 py-6 h-auto text-base flex-shrink-0 rounded-xl shadow-md">
+          <Button className="bg-green-600 hover:bg-green-700 text-white font-semibold px-5 py-3 sm:py-6 h-auto text-base w-full sm:w-auto flex-shrink-0 rounded-xl shadow-md">
             Clock in<br />now
           </Button>
         </CardContent>
@@ -145,7 +145,7 @@ export default function DSPDashboard({ user }) {
           <CardTitle className="text-sm font-semibold">My clients</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {CLIENTS.map((c, i) => (
               <div key={i} className="flex flex-col items-center text-center p-3 rounded-xl bg-muted/40">
                 <div className={`w-12 h-12 rounded-full ${c.bg} flex items-center justify-center text-white font-bold text-sm mb-2`}>{c.initials}</div>

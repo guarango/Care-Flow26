@@ -78,7 +78,7 @@ export default function StaffProfileDialog({ staff, onSave, onClose, isAdmin = f
         </DialogHeader>
 
         <Tabs value={tab} onValueChange={setTab} className="flex-1 overflow-hidden flex flex-col">
-          <TabsList className={`grid flex-shrink-0 ${isAdmin ? "grid-cols-5" : "grid-cols-4"}`}>
+          <TabsList className={`flex-shrink-0 ${isAdmin ? "sm:grid sm:grid-cols-5" : "sm:grid sm:grid-cols-4"}`}>
             <TabsTrigger value="personal"><User className="w-3.5 h-3.5 mr-1.5" />Personal</TabsTrigger>
             <TabsTrigger value="employment"><Briefcase className="w-3.5 h-3.5 mr-1.5" />Employment</TabsTrigger>
             <TabsTrigger value="compliance"><Shield className="w-3.5 h-3.5 mr-1.5" />Compliance</TabsTrigger>
@@ -90,7 +90,7 @@ export default function StaffProfileDialog({ staff, onSave, onClose, isAdmin = f
 
             {/* PERSONAL TAB */}
             <TabsContent value="personal" className="mt-0 space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div><Label>First Name *</Label><Input value={form.first_name || ""} onChange={e => set("first_name", e.target.value)} /></div>
                 <div><Label>Last Name *</Label><Input value={form.last_name || ""} onChange={e => set("last_name", e.target.value)} /></div>
                 <div><Label>Date of Birth</Label><Input type="date" value={form.date_of_birth || ""} onChange={e => set("date_of_birth", e.target.value)} /></div>
@@ -123,7 +123,7 @@ export default function StaffProfileDialog({ staff, onSave, onClose, isAdmin = f
 
               <div className="border-t pt-4">
                 <h3 className="text-sm font-semibold mb-3">Emergency Contact</h3>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div><Label>Name</Label><Input value={form.emergency_contact_name || ""} onChange={e => set("emergency_contact_name", e.target.value)} /></div>
                   <div><Label>Relationship</Label><Input value={form.emergency_contact_relation || ""} onChange={e => set("emergency_contact_relation", e.target.value)} /></div>
                   <div><Label>Phone</Label><Input value={form.emergency_contact_phone || ""} onChange={e => set("emergency_contact_phone", e.target.value)} /></div>
@@ -136,7 +136,7 @@ export default function StaffProfileDialog({ staff, onSave, onClose, isAdmin = f
                   <Button variant="outline" size="sm" onClick={addReference}><Plus className="w-3.5 h-3.5 mr-1" />Add</Button>
                 </div>
                 {(form.references || []).map((ref, i) => (
-                  <div key={i} className="grid grid-cols-2 gap-3 p-3 bg-muted rounded-lg mb-2">
+                  <div key={i} className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-muted rounded-lg mb-2">
                     <div><Label className="text-xs">Name</Label><Input value={ref.name} onChange={e => updateRef(i, "name", e.target.value)} className="h-8 text-sm" /></div>
                     <div><Label className="text-xs">Relationship</Label><Input value={ref.relationship} onChange={e => updateRef(i, "relationship", e.target.value)} className="h-8 text-sm" /></div>
                     <div><Label className="text-xs">Phone</Label><Input value={ref.phone} onChange={e => updateRef(i, "phone", e.target.value)} className="h-8 text-sm" /></div>
@@ -156,7 +156,7 @@ export default function StaffProfileDialog({ staff, onSave, onClose, isAdmin = f
 
             {/* EMPLOYMENT TAB */}
             <TabsContent value="employment" className="mt-0 space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <Label>Staff Type</Label>
                   <Select value={form.staff_type || "Regular"} onValueChange={v => set("staff_type", v)}>
@@ -241,7 +241,7 @@ export default function StaffProfileDialog({ staff, onSave, onClose, isAdmin = f
               {/* Background Check */}
               <div className="bg-muted rounded-lg p-4 space-y-3">
                 <h3 className="text-sm font-semibold">Background Check</h3>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div><Label className="text-xs">Date</Label><Input type="date" value={form.background_check_date || ""} onChange={e => set("background_check_date", e.target.value)} className="h-8 text-sm" /></div>
                   <div>
                     <Label className="text-xs">Status</Label>
@@ -259,7 +259,7 @@ export default function StaffProfileDialog({ staff, onSave, onClose, isAdmin = f
               {/* I-9 */}
               <div className="bg-muted rounded-lg p-4 space-y-3">
                 <h3 className="text-sm font-semibold">I-9 Verification</h3>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="flex items-center gap-2">
                     <Checkbox checked={form.i9_verified || false} onCheckedChange={v => set("i9_verified", v)} id="i9" />
                     <label htmlFor="i9" className="text-sm">I-9 Verified</label>
@@ -271,7 +271,7 @@ export default function StaffProfileDialog({ staff, onSave, onClose, isAdmin = f
               {/* Drug Screen */}
               <div className="bg-muted rounded-lg p-4 space-y-3">
                 <h3 className="text-sm font-semibold">Drug Screen</h3>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div><Label className="text-xs">Date</Label><Input type="date" value={form.drug_screen_date || ""} onChange={e => set("drug_screen_date", e.target.value)} className="h-8 text-sm" /></div>
                   <div>
                     <Label className="text-xs">Result</Label>
@@ -288,7 +288,7 @@ export default function StaffProfileDialog({ staff, onSave, onClose, isAdmin = f
               {/* TB Test */}
               <div className="bg-muted rounded-lg p-4 space-y-3">
                 <h3 className="text-sm font-semibold">TB Test</h3>
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div><Label className="text-xs">Test Date</Label><Input type="date" value={form.tb_test_date || ""} onChange={e => set("tb_test_date", e.target.value)} className="h-8 text-sm" /></div>
                   <div><Label className="text-xs">Expiry Date</Label><Input type="date" value={form.tb_test_expiry || ""} onChange={e => set("tb_test_expiry", e.target.value)} className="h-8 text-sm" /></div>
                   <div>
@@ -313,7 +313,7 @@ export default function StaffProfileDialog({ staff, onSave, onClose, isAdmin = f
 
               <div className="grid grid-cols-1 gap-3">
                 {(form.certifications || []).map((cert, i) => (
-                  <div key={i} className="bg-muted rounded-lg p-3 grid grid-cols-2 gap-3">
+                  <div key={i} className="bg-muted rounded-lg p-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="col-span-2">
                       <Label className="text-xs">Certification Name</Label>
                       <Select value={cert.name} onValueChange={v => updateCert(i, "name", v)}>
@@ -359,7 +359,7 @@ export default function StaffProfileDialog({ staff, onSave, onClose, isAdmin = f
                 {(form.certifications || []).length === 0 && <p className="text-xs text-muted-foreground">No certifications added yet.</p>}
               </div>
 
-              <div className="border-t pt-4 grid grid-cols-2 gap-4">
+              <div className="border-t pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div><Label>Total Training Hours</Label><Input type="number" value={form.training_hours || 0} onChange={e => set("training_hours", parseFloat(e.target.value) || 0)} /></div>
               </div>
             </TabsContent>

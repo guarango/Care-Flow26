@@ -89,7 +89,7 @@ export default function Compliance() {
           <DialogHeader><DialogTitle className="flex items-center gap-2"><Shield className="w-4 h-4" />Add Document</DialogTitle></DialogHeader>
           <div className="space-y-4">
             <div><Label>Title *</Label><Input value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} /></div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <Label>Category *</Label>
                 <Select value={form.category} onValueChange={v => setForm({ ...form, category: v })}>

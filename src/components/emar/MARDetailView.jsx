@@ -202,7 +202,7 @@ export default function MARDetailView({ client, time, meds, date, allMeds, logs,
   })();
 
   return (
-    <div className="bg-gray-50 min-h-full -m-6 p-6">
+    <div className="bg-gray-50 min-h-full -m-4 p-4 lg:-m-8 lg:p-8">
       {/* Header */}
       <div className="flex items-start justify-between mb-5 flex-wrap gap-3">
         <div className="flex items-center gap-3">
@@ -292,7 +292,7 @@ export default function MARDetailView({ client, time, meds, date, allMeds, logs,
           <h3 className="text-sm font-bold text-gray-700 uppercase tracking-wider mb-3">
             Medications Previously Administered Today
           </h3>
-          <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
+          <div className="bg-white border border-gray-200 rounded-xl overflow-x-auto">
             <Table>
               <TableHeader>
                 <TableRow className="bg-gray-50">

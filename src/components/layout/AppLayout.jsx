@@ -47,7 +47,7 @@ export default function AppLayout() {
 
       <main className={cn(
         "lg:ml-[240px] min-h-screen transition-all duration-300",
-        showExternalLinks ? "pt-14" : "pt-0"
+        showExternalLinks ? "pt-14" : "pt-16 lg:pt-0"
       )}>
         <div className="p-4 lg:p-8">
           <Outlet />

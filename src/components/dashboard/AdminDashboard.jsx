@@ -105,10 +105,12 @@ export default function AdminDashboard({ user }) {
               <div key={i} className="flex items-start gap-3">
                 <div className="pt-0.5"><Pill color={a.color} label={a.badge} /></div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-foreground">{a.title}</p>
+                  <div className="flex flex-wrap items-baseline gap-x-2">
+                    <p className="text-sm font-medium text-foreground">{a.title}</p>
+                    <span className={`text-xs font-medium ${a.color === "red" ? "text-destructive" : a.color === "amber" ? "text-amber-600" : "text-blue-600"}`}>{a.note}</span>
+                  </div>
                   <p className="text-xs text-muted-foreground">{a.meta}</p>
                 </div>
-                <span className={`text-xs font-medium whitespace-nowrap ${a.color === "red" ? "text-destructive" : a.color === "amber" ? "text-amber-600" : "text-blue-600"}`}>{a.note}</span>
               </div>
             ))}
           </CardContent>

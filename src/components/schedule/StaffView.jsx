@@ -25,7 +25,8 @@ export default function StaffView({ weekStart, onWeekChange, shifts, staffList, 
         <Button variant="ghost" size="sm" className="text-xs text-muted-foreground" onClick={() => onWeekChange(startOfWeek(new Date(), { weekStartsOn: 0 }))}>Today</Button>
       </div>
 
-      <div className="border border-border rounded-xl overflow-hidden bg-card">
+      <div className="overflow-x-auto">
+        <div className="min-w-[720px] border border-border rounded-xl overflow-hidden bg-card">
         {/* Header row */}
         <div className="grid border-b border-border bg-muted/40" style={{ gridTemplateColumns: "180px repeat(7, 1fr)" }}>
           <div className="px-3 py-2 text-xs font-semibold text-muted-foreground border-r border-border">Staff</div>
@@ -95,6 +96,7 @@ export default function StaffView({ weekStart, onWeekChange, shifts, staffList, 
         {activeStaff.length === 0 && (
           <div className="py-10 text-center text-sm text-muted-foreground">No active staff members found.</div>
         )}
+        </div>
       </div>
     </div>
   );

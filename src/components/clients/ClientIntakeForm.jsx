@@ -31,7 +31,7 @@ export default function ClientIntakeForm({ form, setForm, editing, isAdmin, serv
   const val = (field) => form[field] || "";
 
   return (
-    <div className="grid grid-cols-2 gap-4">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
       {/* ── CLIENT INFO — General ── */}
       <SectionHeader title="Client Info — General" />
@@ -122,7 +122,7 @@ export default function ClientIntakeForm({ form, setForm, editing, isAdmin, serv
       {/* Support Coordinator */}
       <div className="col-span-2">
         <p className="text-xs font-medium text-foreground mb-2">Support Coordinator</p>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div><Label className="text-xs text-muted-foreground">Name</Label><Input value={val("support_coordinator_name")} onChange={f("support_coordinator_name")} /></div>
           <div><Label className="text-xs text-muted-foreground">Email</Label><Input value={val("support_coordinator_email")} onChange={f("support_coordinator_email")} /></div>
           <div><Label className="text-xs text-muted-foreground">Phone</Label><Input value={val("support_coordinator_phone")} onChange={f("support_coordinator_phone")} /></div>
@@ -132,7 +132,7 @@ export default function ClientIntakeForm({ form, setForm, editing, isAdmin, serv
       {/* Place of Work */}
       <div className="col-span-2">
         <p className="text-xs font-medium text-foreground mb-2">Place of Work</p>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div><Label className="text-xs text-muted-foreground">Name</Label><Input value={val("place_of_work_name")} onChange={f("place_of_work_name")} /></div>
           <div><Label className="text-xs text-muted-foreground">Address</Label><Input value={val("place_of_work_address")} onChange={f("place_of_work_address")} /></div>
           <div><Label className="text-xs text-muted-foreground">Phone</Label><Input value={val("place_of_work_phone")} onChange={f("place_of_work_phone")} /></div>
@@ -142,7 +142,7 @@ export default function ClientIntakeForm({ form, setForm, editing, isAdmin, serv
       {/* Emergency Contact */}
       <div className="col-span-2">
         <p className="text-xs font-medium text-foreground mb-2">Emergency Contact</p>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div><Label className="text-xs text-muted-foreground">Name</Label><Input value={val("emergency_contact_name")} onChange={f("emergency_contact_name")} /></div>
           <div><Label className="text-xs text-muted-foreground">Email</Label><Input value={val("emergency_contact_email")} onChange={f("emergency_contact_email")} /></div>
           <div><Label className="text-xs text-muted-foreground">Phone</Label><Input value={val("emergency_contact_phone")} onChange={f("emergency_contact_phone")} /></div>
@@ -155,7 +155,7 @@ export default function ClientIntakeForm({ form, setForm, editing, isAdmin, serv
       {/* Guardian */}
       <div className="col-span-2">
         <p className="text-xs font-medium text-foreground mb-2">Guardian <span className="text-muted-foreground font-normal">(if applicable)</span></p>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div><Label className="text-xs text-muted-foreground">Name</Label><Input value={val("guardian_name")} onChange={f("guardian_name")} /></div>
           <div><Label className="text-xs text-muted-foreground">Email</Label><Input value={val("guardian_email")} onChange={f("guardian_email")} /></div>
           <div><Label className="text-xs text-muted-foreground">Phone</Label><Input value={val("guardian_phone")} onChange={f("guardian_phone")} /></div>
@@ -168,7 +168,7 @@ export default function ClientIntakeForm({ form, setForm, editing, isAdmin, serv
       {/* Primary Care Provider */}
       <div className="col-span-2">
         <p className="text-xs font-medium text-foreground mb-2">Primary Care Provider</p>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div><Label className="text-xs text-muted-foreground">Name</Label><Input value={val("pcp_name")} onChange={f("pcp_name")} /></div>
           <div><Label className="text-xs text-muted-foreground">Address</Label><Input value={val("pcp_address")} onChange={f("pcp_address")} /></div>
           <div><Label className="text-xs text-muted-foreground">Phone</Label><Input value={val("pcp_phone")} onChange={f("pcp_phone")} /></div>
@@ -178,7 +178,7 @@ export default function ClientIntakeForm({ form, setForm, editing, isAdmin, serv
       {/* Dentist */}
       <div className="col-span-2">
         <p className="text-xs font-medium text-foreground mb-2">Dentist</p>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div><Label className="text-xs text-muted-foreground">Name</Label><Input value={val("dentist_name")} onChange={f("dentist_name")} /></div>
           <div><Label className="text-xs text-muted-foreground">Address</Label><Input value={val("dentist_address")} onChange={f("dentist_address")} /></div>
           <div><Label className="text-xs text-muted-foreground">Phone</Label><Input value={val("dentist_phone")} onChange={f("dentist_phone")} /></div>
@@ -188,7 +188,7 @@ export default function ClientIntakeForm({ form, setForm, editing, isAdmin, serv
       {/* Healthcare Provider 1 */}
       <div className="col-span-2">
         <p className="text-xs font-medium text-foreground mb-2">Healthcare Provider 1</p>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div><Label className="text-xs text-muted-foreground">Name</Label><Input value={val("healthcare_provider1_name")} onChange={f("healthcare_provider1_name")} /></div>
           <div><Label className="text-xs text-muted-foreground">Address</Label><Input value={val("healthcare_provider1_address")} onChange={f("healthcare_provider1_address")} /></div>
           <div><Label className="text-xs text-muted-foreground">Phone</Label><Input value={val("healthcare_provider1_phone")} onChange={f("healthcare_provider1_phone")} /></div>
@@ -198,7 +198,7 @@ export default function ClientIntakeForm({ form, setForm, editing, isAdmin, serv
       {/* Healthcare Provider 2 */}
       <div className="col-span-2">
         <p className="text-xs font-medium text-foreground mb-2">Healthcare Provider 2</p>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div><Label className="text-xs text-muted-foreground">Name</Label><Input value={val("healthcare_provider2_name")} onChange={f("healthcare_provider2_name")} /></div>
           <div><Label className="text-xs text-muted-foreground">Address</Label><Input value={val("healthcare_provider2_address")} onChange={f("healthcare_provider2_address")} /></div>
           <div><Label className="text-xs text-muted-foreground">Phone</Label><Input value={val("healthcare_provider2_phone")} onChange={f("healthcare_provider2_phone")} /></div>
@@ -238,7 +238,7 @@ export default function ClientIntakeForm({ form, setForm, editing, isAdmin, serv
       <div className="col-span-2">
         <p className="text-xs font-medium text-foreground mb-2">PHI-Authorized Contacts <span className="text-muted-foreground font-normal">(individuals authorized to receive PHI)</span></p>
         {(form.phi_authorized_contacts || []).map((contact, idx) => (
-          <div key={idx} className="border border-border rounded-lg p-3 mb-2 grid grid-cols-2 gap-2">
+          <div key={idx} className="border border-border rounded-lg p-3 mb-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div><Label className="text-xs text-muted-foreground">Name</Label><input className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm" value={contact.name || ""} onChange={e => { const updated = [...(form.phi_authorized_contacts || [])]; updated[idx] = { ...updated[idx], name: e.target.value }; setForm({ ...form, phi_authorized_contacts: updated }); }} /></div>
             <div><Label className="text-xs text-muted-foreground">Relationship</Label><input className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm" value={contact.relationship || ""} onChange={e => { const updated = [...(form.phi_authorized_contacts || [])]; updated[idx] = { ...updated[idx], relationship: e.target.value }; setForm({ ...form, phi_authorized_contacts: updated }); }} /></div>
             <div><Label className="text-xs text-muted-foreground">Phone</Label><input className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm" value={contact.phone || ""} onChange={e => { const updated = [...(form.phi_authorized_contacts || [])]; updated[idx] = { ...updated[idx], phone: e.target.value }; setForm({ ...form, phi_authorized_contacts: updated }); }} /></div>

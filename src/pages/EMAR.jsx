@@ -196,7 +196,7 @@ export default function EMAR() {
                   {canEdit && <button type="button" onClick={() => openAddForClient(currentClient)} className="ml-2 text-primary hover:underline">+ Add one</button>}
                 </div>
               ) : (
-                <div className="border border-border rounded-xl overflow-hidden">
+                <div className="border border-border rounded-xl overflow-x-auto">
                   <Table>
                     <TableHeader>
                       <TableRow className="bg-muted/30">
@@ -325,7 +325,7 @@ export default function EMAR() {
                   <SelectContent>{visibleClients.map(c => <SelectItem key={c.id} value={c.id}>{c.first_name} {c.last_name}</SelectItem>)}</SelectContent>
                 </Select>
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="col-span-2">
                   <Label>Medication Name *</Label>
                   <MedAutocomplete value={medForm.medication_name} onChange={v => setMedForm(f => ({ ...f, medication_name: v }))} />
@@ -374,7 +374,7 @@ export default function EMAR() {
                   </SelectContent>
                 </Select>
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <Label>Prescriber</Label>
                   <Input value={medForm.prescriber || ""} onChange={e => setMedForm(f => ({ ...f, prescriber: e.target.value }))} />
@@ -433,11 +433,11 @@ export default function EMAR() {
                 </SelectContent>
               </Select>
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div><Label>Date *</Label><Input type="date" value={logForm.date} onChange={e => setLogForm(f => ({ ...f, date: e.target.value }))} /></div>
               <div><Label>Time</Label><Input type="time" value={logForm.time} onChange={e => setLogForm(f => ({ ...f, time: e.target.value }))} /></div>
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div><Label>Administered By (Full Name)</Label><Input value={logForm.administered_by_name} onChange={e => setLogForm(f => ({ ...f, administered_by_name: e.target.value }))} /></div>
               <div><Label>Staff Initials</Label><Input value={logForm.staff_initials || ""} onChange={e => setLogForm(f => ({ ...f, staff_initials: e.target.value }))} placeholder="e.g. MJ" maxLength={5} /></div>
             </div>

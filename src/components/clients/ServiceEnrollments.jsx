@@ -69,7 +69,7 @@ export default function ServiceEnrollments({ enrollments = [], onChange, service
               </Button>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <Label className="text-xs">Service Type</Label>
                 <Select value={enroll.service_type} onValueChange={v => update(i, "service_type", v)}>
